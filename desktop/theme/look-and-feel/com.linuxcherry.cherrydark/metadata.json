@@ -1,0 +1,21 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "linux-cherry project",
+                "Email": ""
+            }
+        ],
+        "Category": "Plasma/LookAndFeel",
+        "Description": "Cherry Dark look and feel for linux-cherry: deep cherry accents on a charcoal base.",
+        "Id": "com.linuxcherry.cherrydark",
+        "License": "GPL-2.0-or-later",
+        "Name": "Cherry Dark",
+        "Version": "0.1",
+        "Website": "https://github.com/highitsari/linux-cherry",
+        "Icon": "preview.png"
+    },
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "X-Plasma-MainScript": "defaults",
+    "X-Plasma-APIVersion": "2"
+}

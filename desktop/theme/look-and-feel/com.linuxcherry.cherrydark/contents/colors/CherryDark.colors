@@ -1,0 +1,5 @@
+# Copy of the scheme in desktop/theme/colors/CherryDark.colors so this package is self-contained.
+# Keep both files in sync when the palette changes.
+[General]
+ColorScheme=CherryDark
+Name=Cherry Dark

@@ -18,8 +18,8 @@ strings:
   releaseNotesUrl: "https://github.com/highitsari/linux-cherry"
 
 images:
-  productLogo: "logo.png"
-  productIcon: "logo.png"
-  productWelcome: "logo.png"
+  productLogo: "logo.svg"
+  productIcon: "logo.svg"
+  productWelcome: "logo.svg"
 
 slideshowAPI: 2
