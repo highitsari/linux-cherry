@@ -1,0 +1,106 @@
+name: Build linux-cherry ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+    paths:
+      - 'desktop/archiso/**'
+      - '.github/workflows/build-iso.yml'
+
+# Least privilege: the build only reads the repository and uploads artifacts.
+permissions:
+  contents: read
+
+concurrency:
+  group: build-iso-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-iso:
+    name: Build Archiso image
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    # mkarchiso needs loop devices and mounts, so the container must be privileged.
+    container:
+      image: archlinux/archlinux:latest
+      options: --privileged
+    env:
+      WORK_DIR: /tmp/archiso-work
+      OUT_DIR: /tmp/linux-cherry-out
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Install git (needed for checkout inside the Arch container)
+        run: |
+          set -euo pipefail
+          pacman -Sy --noconfirm --needed git
+
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Initialize pacman keyring and update system
+        run: |
+          set -euo pipefail
+          pacman-key --init
+          pacman-key --populate archlinux
+          pacman -Syu --noconfirm
+
+      - name: Install archiso and build tools
+        run: |
+          set -euo pipefail
+          pacman -S --noconfirm --needed archiso base-devel git sudo
+          mkarchiso --help >/dev/null 2>&1 || { echo "mkarchiso is not usable" >&2; exit 1; }
+
+      - name: Validate profile files
+        run: |
+          set -euo pipefail
+          cd desktop/archiso
+          test -f profiledef.sh
+          test -f packages.x86_64
+          test -f pacman.conf
+          test -f build-iso.sh
+          bash -n profiledef.sh
+          bash -n build-iso.sh
+          bash -n customize_airootfs.sh
+          chmod +x build-iso.sh customize_airootfs.sh
+
+      - name: Build ISO with mkarchiso
+        working-directory: desktop/archiso
+        run: |
+          set -euo pipefail
+          rm -rf "$WORK_DIR" "$OUT_DIR"
+          mkdir -p "$OUT_DIR"
+          ./build-iso.sh
+
+      - name: Verify output
+        run: |
+          set -euo pipefail
+          cd "$OUT_DIR"
+          shopt -s nullglob
+          isos=(linux-cherry*.iso)
+          if [ "${#isos[@]}" -eq 0 ]; then
+            echo "No linux-cherry ISO was produced" >&2
+            exit 1
+          fi
+          test -f SHA256SUMS
+          sha256sum -c SHA256SUMS
+          ls -lh "$OUT_DIR"
+
+      - name: Upload ISO and checksums
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-cherry-iso-${{ github.sha }}
+          path: |
+            /tmp/linux-cherry-out/linux-cherry*.iso
+            /tmp/linux-cherry-out/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
