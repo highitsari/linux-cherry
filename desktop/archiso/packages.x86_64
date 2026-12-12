@@ -1,0 +1,70 @@
+# linux-cherry live ISO package list (official Arch repositories only)
+# Packages that are only in the AUR are listed in packages-aur.txt
+
+# Base system and kernel
+base
+linux
+linux-firmware
+intel-ucode
+amd-ucode
+mkinitcpio
+mkinitcpio-archiso
+sudo
+git
+nano
+
+# Installer and disk tools
+arch-install-scripts
+dosfstools
+e2fsprogs
+ntfs-3g
+os-prober
+grub
+efibootmgr
+syslinux
+
+# Networking
+networkmanager
+nm-connection-editor
+
+# Graphics
+mesa
+lib32-mesa
+vulkan-icd-loader
+lib32-vulkan-icd-loader
+xorg-server
+xorg-xinit
+xorg-xwayland
+
+# KDE Plasma desktop
+plasma-desktop
+plasma-workspace
+plasma-nm
+plasma-pa
+powerdevil
+kscreen
+systemsettings
+kde-gtk-config
+dolphin
+konsole
+kate
+sddm
+sddm-kcm
+
+# Audio (PipeWire)
+pipewire
+pipewire-alsa
+pipewire-pulse
+pipewire-jack
+wireplumber
+
+# Windows compatibility (Wine; Bottles and Proton are in packages-aur.txt)
+wine
+wine-mono
+wine-gecko
+winetricks
+
+# Fonts and applications
+noto-fonts
+ttf-dejavu
+firefox

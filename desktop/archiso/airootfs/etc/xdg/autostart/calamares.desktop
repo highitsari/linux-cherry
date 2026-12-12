@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install linux-cherry
+Comment=Launch the Calamares installer from the live session
+Exec=calamares
+Icon=calamares
+Terminal=false
+OnlyShowIn=KDE;
+X-GNOME-Autostart-enabled=true

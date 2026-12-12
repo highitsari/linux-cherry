@@ -1,0 +1,15 @@
+# AUR packages for linux-cherry. mkarchiso does not install these from the official repositories.
+# They need a custom local repository or a prebuilt package step before the ISO build.
+# Verify each name in the AUR before building.
+
+# Installer (Calamares), if not available in the official repositories at build time
+calamares
+
+# Windows compatibility manager
+bottles
+
+# macOS compatibility layer (experimental)
+darling
+
+# Proton build for Steam and Wine games (optional)
+proton-ge-custom

@@ -1,0 +1,25 @@
+---
+componentName: linux-cherry
+
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+
+strings:
+  productName: linux-cherry
+  shortProductName: linux-cherry
+  version: "0.1"
+  shortVersion: "0.1"
+  versionedName: "linux-cherry 0.1"
+  shortVersionedName: "linux-cherry 0.1"
+  bootloaderEntryName: linux-cherry
+  productUrl: "https://github.com/highitsari/linux-cherry"
+  supportUrl: "https://github.com/highitsari/linux-cherry/issues"
+  knownIssuesUrl: "https://github.com/highitsari/linux-cherry/issues"
+  releaseNotesUrl: "https://github.com/highitsari/linux-cherry"
+
+images:
+  productLogo: "logo.png"
+  productIcon: "logo.png"
+  productWelcome: "logo.png"
+
+slideshowAPI: 2
